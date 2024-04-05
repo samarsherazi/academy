@@ -1,8 +1,6 @@
 <?php
 
 use Illuminate\Support\Str;
-use Tapp\AwsSecretsManager\Facades\AwsSecretsManager;
-$secretValue = AwsSecretsManager::getSecret('ENV_Secret');
 
 return [
 
@@ -48,7 +46,7 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DATABASE_URL'),
-            'host' => $secretValue['DB_HOST'],
+            'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_DATABASE', 'forge'),
             'username' => env('DB_USERNAME', 'forge'),
