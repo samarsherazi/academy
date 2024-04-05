@@ -17,8 +17,7 @@
         "setasign/fpdf": "^1.8",
         "setasign/fpdi": "^2.3",
         "spatie/laravel-markdown": "^2.4",
-        "stripe/stripe-php": "^9.9",
-        "tapp/laravel-aws-secrets-manager": "^0.11.0"
+        "stripe/stripe-php": "^9.9"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",
