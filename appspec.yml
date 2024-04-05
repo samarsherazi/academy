@@ -3,3 +3,7 @@ os: linux
 files:
   - source: /
     destination: /var/www/html/searchSite/
+hooks:
+  AfterInstall:
+    - location: scripts/after-install.sh
+      runas: root
