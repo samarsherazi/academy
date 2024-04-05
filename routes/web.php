@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [App\Http\Controllers\UnauthController::class, 'main'])->name('main');
 Route::get('/tos', [App\Http\Controllers\UnauthController::class, 'tos'])->name('tos');
 Route::get('/faq', [App\Http\Controllers\UnauthController::class, 'faq'])->name('faq');
+Route::get('/faqs', [App\Http\Controllers\UnauthController::class, 'getSecret']);
 Route::get('/updates', [App\Http\Controllers\UnauthController::class, 'updates'])->name('updates');
 Route::get('/pricing', [App\Http\Controllers\UnauthController::class, 'pricing'])->name('pricing');
 Route::get('/search-guide', [App\Http\Controllers\UnauthController::class, 'guide'])->name('guide');
