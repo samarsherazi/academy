@@ -49,36 +49,6 @@ class UnauthController extends Controller
         return view('faq');
     }
 
-    public function getSecret()
-    {
-        $secretName = "ENV_Secret";
-        $region = "us-east-1";
-
-        $client = new SecretsManagerClient([
-            'version' => 'latest',
-            'region'  => $region
-        ]);
-
-        try {
-            $result = $client->getSecretValue([
-                'SecretId' => $secretName,
-                'VersionStage' => 'AWSCURRENT', // VersionStage defaults to AWSCURRENT if unspecified
-            ]);
-
-            if (isset($result['SecretString'])) {
-                $secret = $result['SecretString'];
-                // Your code goes here to handle the retrieved secret
-                return response()->json(['secret' => $secret]);
-            } else {
-                // SecretBinary is not set, you can handle it as per your requirement
-                return response()->json(['error' => 'Secret not found']);
-            }
-        } catch (AwsException $e) {
-            // Catch any errors and handle them appropriately
-            return response()->json(['error' => $e->getMessage()]);
-        }
-    }
-
     public function guide()
     {
         return view('guide');
