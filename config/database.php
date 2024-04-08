@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Str;
 
-$secret = getSecret();
 return [
 
     /*
