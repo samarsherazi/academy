@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Support\Facades\Http;
 
 
 class User extends Authenticatable
@@ -72,5 +73,15 @@ class User extends Authenticatable
                         ->first();
     
         return $subscription ? true : false;
+    }
+
+    public function logoutFromSSO()
+    {
+        $access_token = session()->get("access_token");
+        $response = Http::withHeaders([
+            "Accept" => "application/json",
+            "Authorization" => "Bearer " . $access_token
+        ])->get(config("auth.sso_host") .  "/api/logmeout");
+        //dd($response->json());
     }
 }

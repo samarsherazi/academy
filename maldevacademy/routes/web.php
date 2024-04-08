@@ -1,7 +1,15 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SSO\SSOController;
 
+
+/* ---------------------------- SSO Controllers ----------------------------------------*/
+Route::get("/sso/login", [SSOController::class, 'getLogin'])->name("sso.login");
+Route::get("/callback", [SSOController::class, 'getCallback'])->name("sso.callback");
+Route::get("/sso/connect", [SSOController::class, 'connectUser'])->name("sso.connect");
+// Auth::routes(['register' => false, 'reset' => false, 'verify' => false]);
+/* -------------------------------------------------------------------------------------*/
 // UnauthController
 Route::get('/', [App\Http\Controllers\UnauthController::class, 'main'])->name('main');
 Route::get('/tos', [App\Http\Controllers\UnauthController::class, 'tos'])->name('tos');

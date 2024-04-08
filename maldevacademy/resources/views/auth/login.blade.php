@@ -52,6 +52,10 @@
                         <p class="text-sm font-light text-gray-500 dark:text-gray-400">
                             Don't have an account yet? <a href="{{route('register')}}" class="font-medium text-blue-600 hover:underline dark:text-blue-500">Create an account</a>
                         </p>
+                        <hr>
+                        <p class="text-sm font-light text-gray-500 dark:text-gray-400">
+                            Maldev Academy Account? <a href="{{route('sso.login')}}" class="font-medium text-blue-600 hover:underline dark:text-blue-500">Login with Maldev Academy</a>
+                        </p>
                     </form>
                 </div>
             </div>
