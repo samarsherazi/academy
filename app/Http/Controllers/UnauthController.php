@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\Subscription;
+use Aws\SecretsManager\SecretsManagerClient;
+use Aws\Exception\AwsException;
 
 // This controller handles all the unauth views
 class UnauthController extends Controller
