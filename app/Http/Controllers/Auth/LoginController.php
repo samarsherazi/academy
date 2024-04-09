@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\Subscription;
 use App\Models\IpLogging;
 use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
 
 class LoginController extends Controller
 {
@@ -84,6 +85,20 @@ class LoginController extends Controller
         
         // User is not authenticated, assume they are not subscribed
         return false;
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::user()->logoutFromSSO();
+        $this->guard()->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        if ($response = $this->loggedOut($request)) {
+            return $response;
+        }
+        return $request->wantsJson()
+            ? new JsonResponse([], 204)
+            : redirect('/');
     }
     
 }
