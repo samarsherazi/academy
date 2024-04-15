@@ -27,10 +27,11 @@ class AppServiceProvider extends ServiceProvider
         Paginator::defaultView('pagination::tailwind');
 
         // Retrieve secrets using your custom helper function
-        $dbHost = getSecret('DB_HOST');
-        $dbDatabase = getSecret('Search_DATABASE');
-        $dbUsername = getSecret('Search_DB_USERNAME');
-        $dbPassword = getSecret('Search_DB_PASSWORD');
+        $secrets = getSecret();
+        $dbHost = $secrets['DB_HOST'];
+        $dbDatabase = $secrets['Search_DATABASE'];
+        $dbUsername = $secrets['Search_DB_USERNAME'];
+        $dbPassword = $secrets['Search_DB_PASSWORD'];
 
         // Set environment variables
         putenv("DB_HOST=$dbHost");
