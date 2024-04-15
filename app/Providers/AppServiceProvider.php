@@ -38,11 +38,5 @@ class AppServiceProvider extends ServiceProvider
         putenv("DB_DATABASE=$dbDatabase");
         putenv("DB_USERNAME=$dbUsername");
         putenv("DB_PASSWORD=$dbPassword");
-
-        // Optionally, you can also set these values in Laravel's configuration
-        config(['database.connections.mysql.host' => $dbHost]);
-        config(['database.connections.mysql.database' => $dbDatabase]);
-        config(['database.connections.mysql.username' => $dbUsername]);
-        config(['database.connections.mysql.password' => $dbPassword]);
     }
 }
